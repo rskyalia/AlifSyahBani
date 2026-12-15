@@ -4,7 +4,7 @@ import { projects } from "./projects.data";
 
 export default function ProjectsGrid() {
   return (
-    <section className="min-h-screen px-4 sm:px-8 py-24 md:py-28">
+    <main className="min-h-screen px-4 sm:px-8 py-16 md:py-20">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           label="Showcase"
@@ -18,6 +18,6 @@ export default function ProjectsGrid() {
           ))}
         </div>
       </div>
-    </section>
+    </main>
   );
 }

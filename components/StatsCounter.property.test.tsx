@@ -21,8 +21,12 @@ import React from 'react'
 
 // ─── Mock GSAP and ScrollTrigger ──────────────────────────────────────────────
 
+type Counter = { val: number }
+type CounterOptions = { val?: number; onUpdate?: () => void; onComplete?: () => void }
+type Animation = (target: Counter, vars: CounterOptions) => { play: () => void }
+
 interface MockScrollTrigger {
-  config: any
+  config: { once: boolean; onEnter?: () => void }
   killed: boolean
   onEnterCallback: (() => void) | null
   kill: () => void
@@ -34,7 +38,7 @@ vi.mock('gsap', () => {
   return {
     gsap: {
       registerPlugin: vi.fn(),
-      to: vi.fn((target: any, vars: any) => {
+      to: vi.fn((target: Counter, vars: CounterOptions) => {
         const tween = {
           targets: () => [target],
           play: vi.fn(() => {
@@ -56,7 +60,7 @@ vi.mock('gsap', () => {
         }
         return tween
       }),
-      context: vi.fn((fn: (ctx: any) => void, _scope?: any) => {
+      context: vi.fn((fn: (ctx: unknown) => void) => {
         const ctx = { revert: vi.fn() }
         fn(ctx)
         return ctx
@@ -68,7 +72,7 @@ vi.mock('gsap', () => {
 vi.mock('gsap/ScrollTrigger', () => {
   return {
     ScrollTrigger: {
-      create: vi.fn((config: any) => {
+      create: vi.fn((config: MockScrollTrigger['config']) => {
         const st: MockScrollTrigger = {
           config,
           killed: false,
@@ -199,12 +203,13 @@ describe('StatsCounter - Property 10: Counter animates from 0 and displays round
 
           const intermediates: number[] = []
 
-          const originalTo = (gsap.to as ReturnType<typeof vi.fn>).getMockImplementation()
-          ;(gsap.to as ReturnType<typeof vi.fn>).mockImplementationOnce(
-            (target: any, vars: any) => {
+          const mockTo = gsap.to as unknown as ReturnType<typeof vi.fn<Animation>>
+          const originalTo = mockTo.getMockImplementation()
+          mockTo.mockImplementationOnce(
+            (target: Counter, vars: CounterOptions) => {
               const interceptedVars = {
                 ...vars,
-                onUpdate(this: any) {
+                onUpdate(this: unknown) {
                   if (vars.onUpdate) vars.onUpdate.call(this)
                   const el = container.querySelector('[aria-label]')
                   if (el?.textContent) {
@@ -251,12 +256,13 @@ describe('StatsCounter - Property 10: Counter animates from 0 and displays round
 
           const displayedValues: number[] = []
 
-          const originalTo = (gsap.to as ReturnType<typeof vi.fn>).getMockImplementation()
-          ;(gsap.to as ReturnType<typeof vi.fn>).mockImplementationOnce(
-            (target: any, vars: any) => {
+          const mockTo = gsap.to as unknown as ReturnType<typeof vi.fn<Animation>>
+          const originalTo = mockTo.getMockImplementation()
+          mockTo.mockImplementationOnce(
+            (target: Counter, vars: CounterOptions) => {
               const interceptedVars = {
                 ...vars,
-                onUpdate(this: any) {
+                onUpdate(this: unknown) {
                   if (vars.onUpdate) vars.onUpdate.call(this)
                   const el = container.querySelector('[aria-label]')
                   if (el?.textContent) {
@@ -454,8 +460,9 @@ describe('StatsCounter - Property 11: Counter fires exactly once per session', (
           const stats: StatItem[] = [{ value, suffix, label }]
 
           let playCallCount = 0
-          const originalTo = (gsap.to as ReturnType<typeof vi.fn>).getMockImplementation()
-          ;(gsap.to as ReturnType<typeof vi.fn>).mockImplementation((target: any, vars: any) => {
+          const mockTo = gsap.to as unknown as ReturnType<typeof vi.fn<Animation>>
+          const originalTo = mockTo.getMockImplementation()
+          mockTo.mockImplementation((target: Counter, vars: CounterOptions) => {
             const tween = originalTo!(target, vars)
             const originalPlay = tween.play
             tween.play = vi.fn(() => {

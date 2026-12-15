@@ -13,6 +13,7 @@ export default function SpotifyCard({ embedId }: Props) {
       "
     >
       <iframe
+        title="Spotify track player"
         src={`https://open.spotify.com/embed/track/${embedId.split(":").pop()}`}
         width="100%"
         height="152"

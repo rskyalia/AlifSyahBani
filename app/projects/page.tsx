@@ -1,13 +1,10 @@
 import ProjectsGrid from "@/components/ProjectsGrid";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import PageFrame from "@/components/PageFrame";
 
 export default function ProjectsPage() {
   return (
-    <>
-      <Navbar />
+    <PageFrame scene="eclipse">
       <ProjectsGrid />
-      <Footer />
-    </>
+    </PageFrame>
   );
 }

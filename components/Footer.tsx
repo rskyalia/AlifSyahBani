@@ -131,7 +131,7 @@ export default function Footer() {
     <footer
       style={{ background: "transparent" }}
       className={`overflow-hidden ${
-        isDark ? "border-t border-[rgba(179,143,111,0.15)]" : "border-t border-slate-200/80"
+        isDark ? "border-t border-[rgba(118,219,249,0.15)]" : "border-t border-slate-200/80"
       }`}
     >
       {/* Large Name Heading with TextReveal */}
@@ -156,13 +156,13 @@ export default function Footer() {
       <div
         ref={marqueeWrapRef}
         className={`overflow-hidden py-4 border-y ${
-          isDark ? "border-[rgba(179,143,111,0.15)]" : "border-slate-200/60"
+          isDark ? "border-[rgba(118,219,249,0.15)]" : "border-slate-200/60"
         }`}
         aria-hidden="true"
       >
         <div
           ref={marqueeRef}
-          className="flex whitespace-nowrap"
+          className="flex w-max whitespace-nowrap"
           style={{ willChange: "transform" }}
         >
           {/* Duplicated content for seamless loop — at x: -50%, it wraps back to start */}
@@ -170,7 +170,7 @@ export default function Footer() {
             <span
               key={i}
               className={`inline-flex items-center gap-4 px-6 text-sm font-semibold uppercase tracking-widest ${
-                isDark ? "text-[rgba(179,143,111,0.5)]" : "text-slate-400"
+                isDark ? "text-[var(--muted)]" : "text-slate-600"
               }`}
             >
               {item}
@@ -191,7 +191,7 @@ export default function Footer() {
           <div className="text-center md:text-left">
             <p
               className={`text-xs mt-1 ${
-                isDark ? "text-white/35" : "text-slate-400"
+                isDark ? "text-white/65" : "text-slate-600"
               }`}
             >
               © {year} · Built with Next.js &amp; Tailwind CSS
@@ -200,7 +200,7 @@ export default function Footer() {
 
           {/* Center: Available for Work */}
           <a
-            href="mailto:alifsyahbani@example.com"
+            href="mailto:muhammad.alif396177@smk.belajar.id"
             data-magnetic
             data-cursor="link"
             className={`text-sm font-semibold uppercase tracking-widest transition-colors ${
@@ -222,8 +222,8 @@ export default function Footer() {
               aria-label="GitHub"
               className={`relative inline-block transition-colors ${
                 isDark
-                  ? "text-white/40 hover:text-white/80"
-                  : "text-slate-400 hover:text-slate-700"
+                  ? "text-white/65 hover:text-white/80"
+                  : "text-slate-600 hover:text-slate-700"
               }`}
               onMouseEnter={() => handleSocialEnter(githubUnderlineRef)}
               onMouseLeave={() => handleSocialLeave(githubUnderlineRef)}
@@ -232,7 +232,7 @@ export default function Footer() {
               <span
                 ref={githubUnderlineRef}
                 className={`absolute bottom-0 left-0 right-0 h-px origin-left ${
-                  isDark ? "bg-[rgba(179,143,111,0.7)]" : "bg-slate-600"
+                  isDark ? "bg-[rgba(118,219,249,0.7)]" : "bg-slate-600"
                 }`}
                 style={{ transform: "scaleX(0)" }}
               />
@@ -246,8 +246,8 @@ export default function Footer() {
               aria-label="LinkedIn"
               className={`relative inline-block transition-colors ${
                 isDark
-                  ? "text-white/40 hover:text-sky-400"
-                  : "text-slate-400 hover:text-sky-600"
+                  ? "text-white/65 hover:text-sky-400"
+                  : "text-slate-600 hover:text-sky-600"
               }`}
               onMouseEnter={() => handleSocialEnter(linkedinUnderlineRef)}
               onMouseLeave={() => handleSocialLeave(linkedinUnderlineRef)}
@@ -270,8 +270,8 @@ export default function Footer() {
               aria-label="Instagram"
               className={`relative inline-block transition-colors ${
                 isDark
-                  ? "text-white/40 hover:text-pink-400"
-                  : "text-slate-400 hover:text-pink-500"
+                  ? "text-white/65 hover:text-pink-400"
+                  : "text-slate-600 hover:text-pink-500"
               }`}
               onMouseEnter={() => handleSocialEnter(instagramUnderlineRef)}
               onMouseLeave={() => handleSocialLeave(instagramUnderlineRef)}
@@ -292,8 +292,8 @@ export default function Footer() {
               data-cursor="link"
               className={`text-xs transition-colors ${
                 isDark
-                  ? "text-[rgba(179,143,111,0.75)] hover:text-[#B38F6F]"
-                  : "text-blue-500/70 hover:text-blue-600"
+                  ? "text-[var(--muted)] hover:text-[var(--accent)]"
+                  : "text-[var(--muted)] hover:text-[var(--accent)]"
               }`}
             >
               Resume →
@@ -301,6 +301,12 @@ export default function Footer() {
           </div>
         </div>
       </div>
+      <p className="credits">
+        Adapted 3D model and texture from{" "}
+        <a href="https://sketchfab.com/3d-models/moon-e6d36bb905ed42049a234e7be571d8a3">Moon</a> by Nestaeric and{" "}
+        <a href="https://sketchfab.com/3d-models/alien-space-nebula-1-skybox-4a4e7aec37c04320a09ac4c7434b8810">Alien Space Nebula 1</a> by Jungle Jim
+        {" "}(<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+      </p>
     </footer>
   );
 }

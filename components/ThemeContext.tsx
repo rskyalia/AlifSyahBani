@@ -1,49 +1,36 @@
-'use client'
+"use client";
 
-import { createContext, useContext, useEffect, useState, ReactNode } from 'react'
+import { createContext, useContext, useSyncExternalStore, type ReactNode } from "react";
 
-type Theme = 'light' | 'dark'
+type Theme = "light" | "dark";
 
-interface ThemeContextType {
-  theme: Theme
-  toggleTheme: () => void
+function readTheme(): Theme {
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
 
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
+function subscribe(listener: () => void) {
+  window.addEventListener("themechange", listener);
+  return () => window.removeEventListener("themechange", listener);
+}
+
+function toggleTheme() {
+  const theme = readTheme() === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+  try {
+    localStorage.setItem("theme", theme);
+  } catch {
+    // The current page can still switch themes when storage is unavailable.
+  }
+  window.dispatchEvent(new Event("themechange"));
+}
+
+const ThemeContext = createContext({ theme: "dark" as Theme, toggleTheme });
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  // Read localStorage synchronously so the initial render already has the
-  // correct theme — prevents the white-flash / wrong-background flicker on reload.
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === 'undefined') return 'dark'
-    return (localStorage.getItem('theme') as Theme | null) || 'dark'
-  })
-
-  useEffect(() => {
-    // Keep the <html data-theme> attribute in sync on mount
-    document.documentElement.setAttribute('data-theme', theme)
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
-
-  const toggleTheme = () => {
-    setTheme((prev) => {
-      const next = prev === 'dark' ? 'light' : 'dark'
-      localStorage.setItem('theme', next)
-      document.documentElement.setAttribute('data-theme', next)
-      return next
-    })
-  }
-
-  return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
-  )
+  const theme = useSyncExternalStore(subscribe, readTheme, (): Theme => "dark");
+  return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme() {
-  const ctx = useContext(ThemeContext)
-  if (!ctx) {
-    return { theme: 'dark' as Theme, toggleTheme: () => {} }
-  }
-  return ctx
+  return useContext(ThemeContext);
 }

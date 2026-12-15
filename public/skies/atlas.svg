@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-480 -480 960 960" fill="none" stroke="#a6b6ff">
+  <defs>
+    <path id="axis" d="M0-434V434 M-434 0H434" opacity=".46"/>
+    <path id="star" fill="#edf0ff" stroke="none" d="M0-9 Q1-1 9 0 Q1 1 0 9 Q-1 1-9 0 Q-1-1 0-9Z"/>
+    <g id="ticks">
+      <path d="M0-402V-384 M0 402V384 M-402 0H-384 M402 0H384"/>
+      <path d="M0-412V-423 M-412 0H-423 M0 412V423 M412 0H423"/>
+    </g>
+  </defs>
+  <g opacity=".45" stroke-width=".8">
+    <circle r="430" stroke-dasharray="2 9"/>
+    <circle r="404"/>
+    <circle r="397" stroke-dasharray="1 5.93" stroke-width="9"/>
+    <circle r="382"/>
+    <circle r="350" stroke-dasharray="8 5"/>
+    <circle r="291"/>
+    <circle r="229"/>
+    <circle r="160" stroke-dasharray="2 6"/>
+    <circle r="88"/>
+    <use href="#axis"/><use href="#axis" transform="rotate(30)"/><use href="#axis" transform="rotate(60)"/>
+    <use href="#ticks"/><use href="#ticks" transform="rotate(15)"/>
+    <use href="#ticks" transform="rotate(30)"/><use href="#ticks" transform="rotate(45)"/>
+    <use href="#ticks" transform="rotate(60)"/><use href="#ticks" transform="rotate(75)"/>
+  </g>
+  <g transform="rotate(-32)" opacity=".79">
+    <ellipse rx="475" ry="185" stroke-width="1.4"/>
+    <ellipse rx="460" ry="233" stroke-dasharray="2 8"/>
+    <circle cx="-475" r="4" fill="#ced7ff"/>
+    <circle cx="475" r="4" fill="#ced7ff"/>
+  </g>
+  <g fill-rule="evenodd" stroke-linejoin="round">
+    <path d="M-364-72L-294-111 -239-89 -203-135 -156-115 -149-48 -88-30M-294-111L-265-189 -309-197 -344-253" />
+    <path d="M239-167L208-240 239-292 304-275 363-198 293-168 239-167 259-63 193-2M293-168L259-63" />
+    <path d="M78 125L155 136 184 229 236 217 267 298M184 229L93 312 22 288" />
+    <g fill="#fff">
+      <circle cx="-294" cy="-111" r="2.6"/><circle cx="-239" cy="-89" r="3"/>
+      <circle cx="-156" cy="-115" r="3"/><circle cx="-149" cy="-48" r="2"/>
+      <circle cx="-265" cy="-189" r="3"/><circle cx="-309" cy="-197" r="3"/>
+      <circle cx="208" cy="-240" r="3"/><circle cx="239" cy="-292" r="3"/>
+      <circle cx="304" cy="-275" r="2"/><circle cx="293" cy="-168" r="3"/>
+      <circle cx="259" cy="-63" r="2"/><circle cx="155" cy="136" r="2"/>
+      <circle cx="236" cy="217" r="3"/><circle cx="93" cy="312" r="2"/>
+    </g>
+    <use href="#star" x="-364" y="-72"/><use href="#star" x="-203" y="-135"/>
+    <use href="#star" x="-344" y="-253"/><use href="#star" x="239" y="-167"/>
+    <use href="#star" x="363" y="-198"/><use href="#star" x="184" y="229"/>
+    <use href="#star" x="267" y="298"/>
+  </g>
+</svg>

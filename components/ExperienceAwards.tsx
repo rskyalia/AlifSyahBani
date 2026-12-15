@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { Briefcase, Trophy } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { useTheme } from "./ThemeContext";
+
 
 const EXPERIENCES = [
   {
@@ -50,8 +50,6 @@ const AWARDS = [
 
 export default function ExperienceAwards() {
   const ref = useRef<HTMLDivElement>(null);
-  const { theme } = useTheme();
-  const isDark = theme === "dark";
 
   useScrollReveal(ref, {
     preset: "stagger",
@@ -60,9 +58,8 @@ export default function ExperienceAwards() {
     start: "top 85%",
   });
 
-  const accentColor = isDark ? "text-[#B38F6F]" : "text-blue-500";
-  const mutedColor = isDark ? "text-[rgba(179,143,111,0.7)]" : "text-blue-500/60";
-  const dotColor = isDark ? "bg-[#B38F6F]" : "bg-blue-500";
+  const accentColor = "text-[var(--accent)]";
+  const mutedColor = "text-[var(--muted)]";
 
   return (
     <section

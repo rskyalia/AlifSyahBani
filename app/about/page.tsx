@@ -1,15 +1,13 @@
 import AboutBio from "@/components/AboutBio";
 import AboutPhoto from "@/components/AboutPhoto";
 import SpotifyCard from "@/components/SpotifyCard";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import PageFrame from "@/components/PageFrame";
 import SectionHeader from "@/components/SectionHeader";
 
 export default function AboutPage() {
   return (
-    <>
-      <Navbar />
-      <section className="min-h-screen px-4 sm:px-8 py-24 md:py-28">
+    <PageFrame scene="galaxy">
+      <main className="min-h-screen overflow-clip px-4 sm:px-8 py-16 md:py-20">
         <div className="max-w-5xl mx-auto">
           {/* Bio first on mobile, photo second; side-by-side on desktop */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
@@ -36,8 +34,7 @@ export default function AboutPage() {
             <SpotifyCard embedId="spotify:track:1daDRI9ahBonbWD8YcxOIB" />
           </div>
         </div>
-      </section>
-      <Footer />
-    </>
+      </main>
+    </PageFrame>
   );
 }

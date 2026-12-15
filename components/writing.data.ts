@@ -1,16 +1,16 @@
 export const writings = [
     {
-        title: 'How I Build a Futuristic Portfolio with Next.js',
+        title: '3D Portfolio with Next.js',
         excerpt:
-            'A deep dive into how I designed and engineered a modern portfolio using 3D, glassmorphism, and clean architecture. Inspired by Clarissa Aurelia Nahid Saputra',
+            'An interactive portfolio built with Next.js and Three.js, inspired by Clarissa Aurelia Nahid Saputra.',
         date: '2025',
         category: 'Engineering',
-        cover: '/writing/alifportfolio.png',
+        cover: '/writing/lunar-portfolio.webp',
         github: 'https://github.com/rskyalia/AlifSyahBani.git',
         website : 'https://syahbanialif.vercel.app/',
     },
     {
-        title: 'Modern Portfolio Website With React.js',
+        title: 'React Portfolio',
         excerpt:
             'A modern portfolio website built with React.js, Next.js, and Tailwind CSS for a sleek and responsive user experience.',
         date: '2025',
@@ -21,12 +21,11 @@ export const writings = [
     },
     {
         title:'AI Resume Builder',
-        excerpt: 'AI-powered resume & cover letter builder yang membantu fresh graduate dan mahasiswa membuat CV profesional dan lolos ATS (Applicant Tracking System).',
+        excerpt: 'A tool that helps students and recent graduates write resumes and cover letters for job applications.',
         date: '2026',
         category: 'Web Project',
         cover: '/writing/Alresumebuilder.png',
         github: 'https://github.com/rskyalia/alresume-builder.git'
-        // website : 'https://syahbanialif.vercel.app/',
     },
 
 ]

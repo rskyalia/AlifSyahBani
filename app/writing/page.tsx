@@ -1,13 +1,10 @@
 import WritingGrid from "@/components/WritingGrid";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import PageFrame from "@/components/PageFrame";
 
 export default function WritingPage() {
   return (
-    <>
-      <Navbar />
+    <PageFrame scene="terrain">
       <WritingGrid />
-      <Footer />
-    </>
+    </PageFrame>
   );
 }

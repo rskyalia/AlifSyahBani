@@ -1,0 +1,198 @@
+/* The star field is shared. Each page mounts just its own artwork behind it. */
+.page-frame {
+  min-height: 100svh;
+  color: var(--foreground);
+}
+.page-frame:not([data-scene="orbit"]) > main {
+  padding-top: calc(var(--header) + clamp(42px, 6vh, 80px));
+}
+.page-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--background);
+}
+.page-sky::before, .page-sky::after {
+  position: absolute;
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+.page-frame:not([data-scene="orbit"]) .page-sky::before {
+  content: "";
+  inset: 0;
+  mix-blend-mode: screen;
+}
+[data-theme="light"] .page-frame .page-sky::before {
+  mix-blend-mode: multiply;
+  filter: invert(1) hue-rotate(180deg);
+  opacity: .68;
+}
+
+[data-scene="galaxy"] {
+  --background: #0c081d;
+  --accent: #d7afff;
+  --muted: #d8d1e9;
+  --panel: #1d1533e8;
+}
+[data-theme="light"] [data-scene="galaxy"] {
+  --background: #faf5ff;
+  --accent: #703da2;
+  --muted: #47385e;
+  --panel: #fffbfff0;
+}
+[data-scene="galaxy"] .page-sky {
+  background:
+    radial-gradient(ellipse at 92% 35%, #8c41f949, transparent 50%),
+    radial-gradient(ellipse at 0% 90%, #ae3db531, transparent 40%),
+    var(--background);
+}
+[data-scene="galaxy"] .page-sky::before {
+  background-image: url("/skies/galaxy.webp");
+  background-size: clamp(1080px, 112vw, 2000px) auto;
+  background-position: calc(50% + 39vw) calc(24vh - clamp(330px, 34.22vw, 611px));
+  mask-image: linear-gradient(90deg, transparent 26%, #0001 41%, black 73%);
+}
+[data-scene="galaxy"] .page-sky::after {
+  content: "";
+  left: -18%;
+  top: 22%;
+  width: 55%;
+  height: 100%;
+  background: url("/skies/galaxy.webp") center / cover;
+  transform: rotate(-44deg);
+  opacity: .23;
+  mask-image: radial-gradient(ellipse, #000 0%, transparent 57%);
+  mix-blend-mode: screen;
+}
+[data-theme="light"] [data-scene="galaxy"] .page-sky::after { display: none; }
+
+[data-scene="terrain"] {
+  --background: #021316;
+  --accent: #70f6ce;
+  --muted: #bfdad9;
+  --panel: #0a2227ed;
+}
+[data-theme="light"] [data-scene="terrain"] {
+  --background: #effcf8;
+  --accent: #006752;
+  --muted: #304f50;
+  --panel: #fafffff2;
+}
+[data-scene="terrain"] .page-sky {
+  background:
+    radial-gradient(ellipse at 15% 45%, #0aced22a, transparent 48%),
+    radial-gradient(ellipse at 93% 40%, #08f7aa21, transparent 45%),
+    var(--background);
+}
+[data-scene="terrain"] .page-sky::before {
+  background-image: url("/skies/terrain.webp");
+  background-size: 100% clamp(530px, 53vw, 790px);
+  background-position: center 36px;
+  mask-image: radial-gradient(ellipse 29% 24% at 50% 255px, transparent 20%, black 100%);
+}
+[data-scene="terrain"] .page-sky::after {
+  content: "";
+  inset: 0;
+  background-image: linear-gradient(90deg, var(--accent) 1px, transparent 1px),
+    linear-gradient(var(--accent) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(transparent, #000 18%, transparent 90%);
+  opacity: .055;
+}
+
+[data-scene="eclipse"] {
+  --background: #130b12;
+  --accent: #ffbb84;
+  --muted: #e4d1cc;
+  --panel: #24191fea;
+}
+[data-theme="light"] [data-scene="eclipse"] {
+  --background: #fff7eb;
+  --accent: #9a4114;
+  --muted: #60433d;
+  --panel: #fffcf5f2;
+}
+[data-scene="eclipse"] .page-sky {
+  background:
+    radial-gradient(ellipse at 50% -22%, #ff643b45, transparent 56%),
+    radial-gradient(ellipse at 90% 86%, #cd445824, transparent 42%),
+    var(--background);
+}
+[data-scene="eclipse"] .page-sky::before {
+  --sun-size: clamp(1250px, 106vw, 1880px);
+  background-image: url("/skies/eclipse.webp");
+  background-size: var(--sun-size) auto;
+  background-position: center calc(var(--header) + 22px - var(--sun-size) * .105);
+}
+[data-scene="eclipse"] > main > div > div:first-child {
+  text-wrap: balance;
+}
+[data-scene="eclipse"] .section-label { margin-top: 12px; }
+
+[data-scene="atlas"] {
+  --background: #090f27;
+  --accent: #b9c5ff;
+  --muted: #c9d2ef;
+  --panel: #141e42e8;
+}
+[data-theme="light"] [data-scene="atlas"] {
+  --background: #f0f4ff;
+  --accent: #34469c;
+  --muted: #3b486d;
+  --panel: #fbfcfff0;
+}
+[data-scene="atlas"] .page-sky {
+  background:
+    radial-gradient(ellipse at 17% 48%, #445be352, transparent 50%),
+    radial-gradient(ellipse at 98% 32%, #7043e843, transparent 40%),
+    var(--background);
+}
+[data-scene="atlas"] .page-sky::before {
+  background-image: url("/skies/atlas.svg"), url("/skies/atlas.svg");
+  background-size: clamp(620px, 65vw, 1200px), clamp(510px, 48vw, 960px);
+  background-position: calc(50% - 43vw) 48%, calc(50% + 43vw) 68%;
+  opacity: .77;
+}
+.resume-page { max-width: 840px; min-height: 100svh; padding-bottom: 76px; }
+.resume-intro { text-align: center; }
+.resume-intro h1 { margin-block: 14px 24px; }
+.resume-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.resume-preview {
+  display: block;
+  width: 100%;
+  height: max(640px, 80svh);
+  margin-top: 40px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 0 20px 64px #02061733;
+}
+.resume-preview p { text-align: center; padding: 20px; }
+.resume-preview a { text-decoration: underline; }
+
+@media (max-width: 740px) {
+  .page-frame:not([data-scene="orbit"]) > main { padding-top: calc(var(--header) + 36px); }
+  [data-scene="galaxy"] .page-sky::before {
+    background-size: 960px;
+    background-position: calc(50% + 34vw) -130px;
+    mask-image: linear-gradient(black, #0002 69%);
+  }
+  [data-scene="terrain"] .page-sky::before {
+    background-size: 130% 400px;
+    background-position: center 70px;
+    mask-image: radial-gradient(ellipse 45% 17% at 50% 196px, transparent 8%, black 98%);
+  }
+  [data-scene="eclipse"] .page-sky::before { --sun-size: max(670px, 140vw); }
+  [data-scene="eclipse"] .section-label { margin-top: 32px; }
+  [data-scene="atlas"] .page-sky::before {
+    background-size: 520px;
+    background-position: center 20px;
+    background-image: url("/skies/atlas.svg");
+    opacity: .45;
+  }
+  .resume-preview { height: 65svh; margin-top: 30px; }
+  .resume-actions { font-size: .88rem; gap: 8px; }
+  .resume-actions a { padding-inline: 14px; }
+}

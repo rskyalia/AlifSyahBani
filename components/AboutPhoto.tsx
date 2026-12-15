@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { gsap } from "gsap";
 import { useTheme } from "./ThemeContext";
 import { Sparkles, Code, Mic } from "lucide-react";
@@ -13,7 +14,7 @@ export default function AboutPhoto() {
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const frame = frameRef.current;
-    if (!frame) return;
+    if (!frame || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = frame.getBoundingClientRect();
     const rx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ry = ((e.clientY - rect.top) / rect.height) * 2 - 1;
@@ -49,14 +50,14 @@ export default function AboutPhoto() {
         ref={frameRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="relative w-full max-w-[320px] sm:max-w-[360px] md:max-w-[380px] preserve-3d cursor-pointer"
+        className="relative w-full max-w-[320px] sm:max-w-[360px] md:max-w-[380px] preserve-3d "
       >
         {/* Ambient Backglow */}
         <div
           className={`
             absolute -inset-6 rounded-3xl blur-3xl pointer-events-none
             ${isDark
-              ? "bg-gradient-to-br from-[rgba(113,0,20,0.4)] via-[rgba(179,143,111,0.2)] to-transparent"
+              ? "bg-gradient-to-br from-[rgba(96,50,175,0.4)] via-[rgba(174,132,249,0.2)] to-transparent"
               : "bg-gradient-to-br from-blue-400/30 via-blue-300/15 to-transparent"
             }
           `}
@@ -68,7 +69,7 @@ export default function AboutPhoto() {
           className="relative z-10 rounded-3xl overflow-hidden p-2.5 glass-card-3d"
           style={{
             boxShadow: isDark
-              ? "0 25px 70px rgba(0,0,0,0.8), 0 0 50px rgba(113,0,20,0.3)"
+              ? "0 25px 70px rgba(0,0,0,0.8), 0 0 50px rgba(96,50,175,0.3)"
               : "0 25px 70px rgba(15,23,42,0.18), 0 0 50px rgba(37,99,235,0.2)",
           }}
         >
@@ -79,7 +80,10 @@ export default function AboutPhoto() {
             aria-hidden
           />
 
-          <img
+          <Image
+            width={900}
+            height={1600}
+            sizes="(max-width: 639px) 320px, 380px"
             src="/about/fotodiri.jpg"
             alt="Muhammad Alif Sya'bani — Informatics Engineering student and software developer"
             className="w-full h-auto rounded-2xl object-cover block"
@@ -94,20 +98,20 @@ export default function AboutPhoto() {
             animationDuration: "3.5s",
           }}
         >
-          <Code size={14} className={isDark ? "text-[#B38F6F]" : "text-blue-500"} />
+          <Code size={14} className="text-[var(--accent)]" />
           <span>Full-Stack Dev</span>
         </div>
 
         {/* Floating 3D Satellite Chip 2 — Bottom Right */}
         <div
-          className="absolute -bottom-3 -right-4 z-20 badge-3d shadow-xl animate-bounce-slow"
+          className="absolute -bottom-3 -right-3 z-20 badge-3d shadow-xl animate-bounce-slow"
           style={{
             transform: "translateZ(35px)",
             animationDuration: "4.2s",
             animationDelay: "0.5s",
           }}
         >
-          <Mic size={14} className={isDark ? "text-[#B38F6F]" : "text-blue-500"} />
+          <Mic size={14} className="text-[var(--accent)]" />
           <span>Public Speaker</span>
         </div>
 
@@ -120,11 +124,10 @@ export default function AboutPhoto() {
             animationDelay: "1s",
           }}
         >
-          <Sparkles size={13} className={isDark ? "text-[#B38F6F]" : "text-blue-500"} />
+          <Sparkles size={13} className="text-[var(--accent)]" />
           <span>AI / ML</span>
         </div>
       </div>
     </div>
   );
 }
-

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { gsap } from "gsap";
 import { ExternalLink } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -36,12 +37,14 @@ export default function ProjectCard({ title, image, description, tech, demo }: P
   useScrollReveal(cardRef, { preset: 'fade-up', start: 'top 85%' });
 
   const handleMouseEnter = () => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.to(imgRef.current, { scale: 1.06, duration: 0.6, ease: "power2.out" });
     if (glareRef.current) glareRef.current.style.opacity = "1";
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const card = cardRef.current;
-    if (!card) return;
+    if (!card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = card.getBoundingClientRect();
     const rx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ry = ((e.clientY - rect.top) / rect.height) * 2 - 1;
@@ -60,6 +63,7 @@ export default function ProjectCard({ title, image, description, tech, demo }: P
       x: 0, y: 0, rotateX: 0, rotateY: 0,
       duration: 0.8, ease: "elastic.out(1, 0.3)",
     });
+    gsap.to(imgRef.current, { scale: 1, duration: 0.6, ease: "power2.out" });
     if (glareRef.current) glareRef.current.style.opacity = "0";
   };
 
@@ -82,7 +86,9 @@ export default function ProjectCard({ title, image, description, tech, demo }: P
 
       {/* Image with overlay */}
       <div className="relative overflow-hidden aspect-video">
-        <img
+        <Image
+          fill
+          sizes="(max-width: 639px) 94vw, (max-width: 1023px) 46vw, 368px"
           ref={imgRef}
           src={image}
           alt={title}
@@ -102,7 +108,7 @@ export default function ProjectCard({ title, image, description, tech, demo }: P
               href={demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-[rgba(113,0,20,0.18)] text-[#B38F6F] border border-[rgba(179,143,111,0.3)] hover:bg-[rgba(113,0,20,0.3)] transition-all shadow-[0_0_12px_rgba(113,0,20,0.25)]"
+              className="badge-3d shrink-0"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               Visit
@@ -114,7 +120,7 @@ export default function ProjectCard({ title, image, description, tech, demo }: P
           {tech.map((t) => (
             <span
               key={t}
-              className="px-2.5 py-0.5 text-xs rounded-full bg-[rgba(113,0,20,0.15)] border border-[rgba(179,143,111,0.2)] text-[rgba(179,143,111,0.95)] group-hover:border-[rgba(179,143,111,0.4)] group-hover:text-[#B38F6F] transition-colors"
+              className="badge-3d"
             >
               {t}
             </span>
@@ -124,4 +130,3 @@ export default function ProjectCard({ title, image, description, tech, demo }: P
     </div>
   );
 }
-

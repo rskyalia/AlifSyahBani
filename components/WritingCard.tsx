@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { gsap } from "gsap";
 import { Github, ExternalLink } from "lucide-react";
 
@@ -30,7 +31,7 @@ export default function WritingCard({
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const card = cardRef.current;
-    if (!card) return;
+    if (!card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = card.getBoundingClientRect();
     const rx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ry = ((e.clientY - rect.top) / rect.height) * 2 - 1;
@@ -81,7 +82,9 @@ export default function WritingCard({
 
       {/* Cover */}
       <div className="relative w-full overflow-hidden aspect-video">
-        <img
+        <Image
+          fill
+          sizes="(max-width: 639px) 94vw, (max-width: 1023px) 46vw, 320px"
           src={cover}
           alt={title}
           className="w-full h-full object-cover block"
@@ -92,13 +95,13 @@ export default function WritingCard({
       {/* Content */}
       <div className="p-5 md:p-6 relative z-10 flex flex-col">
         <div className="flex items-center justify-between gap-2">
-          <span className="px-2.5 py-0.5 text-[11px] uppercase tracking-widest font-semibold rounded-full bg-[rgba(113,0,20,0.18)] border border-[rgba(179,143,111,0.3)] text-[rgba(179,143,111,0.95)] shadow-[0_0_12px_rgba(113,0,20,0.25)]">
+          <span className="badge-3d">
             {category}
           </span>
           <span className="card-muted text-xs">{date}</span>
         </div>
 
-        <h3 className="card-title mt-3 text-base md:text-lg font-bold leading-snug transition-colors group-hover:text-[#B38F6F]">
+        <h3 className="card-title mt-3 text-base md:text-lg font-bold leading-snug transition-colors group-hover:text-[var(--accent)]">
           {title}
         </h3>
 
@@ -107,13 +110,13 @@ export default function WritingCard({
         </p>
 
         {/* Actions */}
-        <div className="mt-5 flex items-center gap-3">
+        <div className="mt-auto pt-5 flex flex-wrap items-center gap-3">
           {website && (
             <a
               href={website}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-3d text-xs py-2 px-4 shadow-[0_0_18px_rgba(113,0,20,0.4)]"
+              className="btn-3d text-xs py-2 px-4"
             >
               <ExternalLink size={13} />
               Visit Site
@@ -134,4 +137,3 @@ export default function WritingCard({
     </article>
   );
 }
-

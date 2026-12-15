@@ -4,7 +4,7 @@ import { writings } from "./writing.data";
 
 export default function WritingGrid() {
   return (
-    <section className="min-h-screen px-4 sm:px-8 py-24 md:py-28">
+    <main className="min-h-screen px-4 sm:px-8 py-16 md:py-20">
       <div className="max-w-5xl mx-auto">
         <SectionHeader
           label="Portfolio"
@@ -18,6 +18,6 @@ export default function WritingGrid() {
           ))}
         </div>
       </div>
-    </section>
+    </main>
   );
 }

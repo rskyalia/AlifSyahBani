@@ -117,8 +117,8 @@ let resizeCallback: (() => void) | null = null
 
 function installResizeObserverCapture() {
   global.ResizeObserver = class {
-    constructor(cb: () => void) {
-      resizeCallback = cb
+    constructor(cb: ResizeObserverCallback) {
+      resizeCallback = () => cb([], this)
     }
     observe = vi.fn()
     unobserve = vi.fn()
@@ -136,19 +136,6 @@ function installResizeObserverNoop() {
 
 // ─── Import after mocks ───────────────────────────────────────────────────────
 import Footer from './Footer'
-
-// ─── Helper: mock scrollWidth so the marquee guard passes ────────────────────
-/**
- * Footer.tsx guards: `if (width === 0) return;` where width = marqueeEl.scrollWidth.
- * In jsdom, scrollWidth is always 0. We must mock it to a positive value so
- * gsap.to is actually called (which is what we're testing).
- */
-function mockScrollWidthOnElement(el: Element, width: number) {
-  Object.defineProperty(el, 'scrollWidth', {
-    configurable: true,
-    get: () => width,
-  })
-}
 
 // ─── Pure velocity helpers (no DOM/GSAP needed) ───────────────────────────────
 
@@ -242,9 +229,8 @@ describe('Footer - Property 15: Marquee maintains constant velocity', () => {
         fc.property(
           fc.record({
             scrollWidth: fc.integer({ min: 100, max: 5000 }),
-            dummy: fc.nat(),
           }),
-          ({ scrollWidth, dummy: _dummy }) => {
+          ({ scrollWidth }) => {
             vi.clearAllMocks()
             capturedTweens.length = 0
 
@@ -275,9 +261,8 @@ describe('Footer - Property 15: Marquee maintains constant velocity', () => {
         fc.property(
           fc.record({
             scrollWidth: fc.integer({ min: 100, max: 5000 }),
-            dummy: fc.nat(),
           }),
-          ({ scrollWidth, dummy: _dummy }) => {
+          ({ scrollWidth }) => {
             vi.clearAllMocks()
             capturedTweens.length = 0
 
@@ -538,7 +523,7 @@ describe('Footer - Property 15: Marquee maintains constant velocity', () => {
           fc.record({
             scrollWidth: fc.integer({ min: 100, max: 5000 }),
           }),
-          ({ scrollWidth: _scrollWidth }) => {
+          ({ scrollWidth }) => {
             vi.clearAllMocks()
             capturedTweens.length = 0
             mockMatchMedia(true) // prefers-reduced-motion: reduce
@@ -546,7 +531,7 @@ describe('Footer - Property 15: Marquee maintains constant velocity', () => {
             // Even with nonzero scrollWidth, no tween should be created under reduced motion
             Object.defineProperty(HTMLElement.prototype, 'scrollWidth', {
               configurable: true,
-              get: () => 800,
+              get: () => scrollWidth,
             })
 
             const { unmount } = render(<Footer />)

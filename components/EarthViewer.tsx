@@ -1,12 +1,13 @@
 "use client";
 
-import { ArrowDown, ChevronLeft, ChevronRight, Eye, EyeOff, Orbit, Pause, Play, Rotate3D } from "lucide-react";
+import Image from "next/image";
+import { ChevronLeft, ChevronRight, Eye, EyeOff, Orbit, Pause, Play, Rotate3D } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import type { createMoon } from "./moonScene";
+import type { createEarth } from "./earthScene";
 
-type Viewer = NonNullable<Awaited<ReturnType<typeof createMoon>>>;
+type Viewer = NonNullable<Awaited<ReturnType<typeof createEarth>>>;
 
-export default function MoonViewer() {
+export default function EarthViewer() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [viewer, setViewer] = useState<Viewer>();
   const [wide, setWide] = useState(false);
@@ -24,8 +25,8 @@ export default function MoonViewer() {
       controller.abort();
       setViewer(undefined);
     }, { signal });
-    import("./moonScene")
-      .then(({ createMoon }) => createMoon(element, signal))
+    import("./earthScene")
+      .then(({ createEarth }) => createEarth(element, signal))
       .then((scene) => {
         if (!scene || signal.aborted) return;
         setPaused(motion.matches);
@@ -46,23 +47,27 @@ export default function MoonViewer() {
   }
 
   return (
-    <div className="moon-viewer" data-wide={wide} data-hidden={hidden && !!viewer}>
-      <div className="moon" data-ready={!!viewer} aria-label="Animated 3D planet decoration" aria-hidden="true">
+    <div className="earth-viewer" data-hidden={hidden && !!viewer} data-wide={wide && !!viewer}>
+      <div className="earth" data-ready={!!viewer} aria-hidden="true">
+        <picture>
+          <source media="(max-aspect-ratio: 3/5)" srcSet="/models/earth-mobile.webp" />
+          <source media="(max-aspect-ratio: 6/5)" srcSet="/models/earth-tablet.webp" />
+          <Image className="earth-poster" src="/models/earth.webp" alt="" fill unoptimized fetchPriority="high" loading="eager" />
+        </picture>
         <canvas ref={canvas} />
-        <span className="orbit-label">AS–01</span>
       </div>
       <div className="shell scene-toolbar">
         {viewer && (
-          <div className="moon-controls">
+          <div className="earth-controls">
             <button onClick={() => setPaused(!paused)}
-              aria-label={paused ? "Play moon rotation" : "Pause moon rotation"}>
+              aria-label={paused ? "Play Earth rotation" : "Pause Earth rotation"}>
               {paused ? <Play size={16} /> : <Pause size={16} />}
             </button>
             <button onClick={() => setHidden(!hidden)} aria-label={hidden ? "Show text" : "Hide text"}
               title={hidden ? "Show text" : "Hide text"}>
               {hidden ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
-            <button onClick={() => viewer.rotate(1)} aria-label="Rotate moon"
+            <button onClick={() => viewer.rotate(1)} aria-label="Rotate Earth"
               onKeyDown={(e) => {
                 if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
                   e.preventDefault();
@@ -73,8 +78,9 @@ export default function MoonViewer() {
             </button>
           </div>
         )}
-        <a className="scroll-link" href="#highlights" aria-label="Scroll to highlights">
-          <ArrowDown size={18} />
+        <a className="scroll-link" href="#profile">
+          <span aria-hidden="true" />
+          Scroll to explore
         </a>
         {viewer && (
           <div className="camera-switch">

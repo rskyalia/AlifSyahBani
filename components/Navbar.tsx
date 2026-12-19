@@ -4,13 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import ThemeToggle from "./ThemeToggle";
 
 const pages = [
-  ["Home", "/"],
   ["About", "/about"],
-  ["Projects", "/writing"],
-  ["Gallery", "/projects"],
+  ["Projects", "/projects"],
+  ["Gallery", "/gallery"],
   ["Resume", "/resume"],
 ];
 
@@ -43,33 +41,42 @@ export default function Navbar() {
 
   return (
     <header ref={header} className="site-header">
-      <div className="navbar">
-        <Link className="brand" href="/" aria-label="Alif Sya'bani home" onClick={() => setOpen(false)}>
-          <svg viewBox="0 0 48 44" aria-hidden="true" width="44" height="41" fill="currentColor">
-            <path d="M22 3C22 15 16 21 5 22c12 1 16 6 17 19 2-13 6-18 17-19C28 21 24 15 22 3Z" />
-            <ellipse cx="22" cy="22" rx="23" ry="7" transform="rotate(-37 22 22)" fill="none" stroke="currentColor" strokeWidth="1.6" />
-            <circle cx="37" cy="6" r="2.5" />
-          </svg>
-          <span>Alif<span>.</span></span>
+      <nav className="navbar" aria-label="Main">
+        <Link className="nav-home" href="/" aria-current={pathname === "/" ? "page" : undefined}
+          onClick={() => setOpen(false)}>
+          <span className="home-orb" aria-hidden="true">
+            <span className="home-ring" />
+            <svg viewBox="0 0 32 32" width="24" height="24">
+              <defs>
+                <linearGradient id="home-silver" x1="15%" y1="15%" x2="85%" y2="85%">
+                  <stop stopColor="white" />
+                  <stop offset=".48" stopColor="#b6b5b9" />
+                  <stop offset="1" stopColor="#f4f4f5" />
+                </linearGradient>
+              </defs>
+              <path fill="url(#home-silver)" stroke="#fff" strokeOpacity=".65" strokeWidth=".6"
+                d="M15 3.1a1.5 1.5 0 0 1 2 0l13.3 11.7a.9.9 0 0 1-.6 1.6H27v10.2a2 2 0 0 1-2 2h-6.3v-9.5h-5.4v9.5H7a2 2 0 0 1-2-2V16.4H2.3a.9.9 0 0 1-.6-1.6Z" />
+            </svg>
+          </span>
+          Home
         </Link>
         <div className="nav-actions">
-          <ThemeToggle />
           <a className="talk" href="mailto:muhammad.alif396177@smk.belajar.id">
-            Let’s talk <ArrowUpRight size={17} />
+            Let’s talk <ArrowUpRight size={17} aria-hidden="true" />
           </a>
           <button className="round menu-toggle" ref={toggle} aria-label={open ? "Close menu" : "Open menu"}
             aria-controls="site-links" aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
-        <nav id="site-links" data-open={open} aria-label="Main" onClick={() => setOpen(false)}>
+        <div className="site-links" id="site-links" data-open={open} onClick={() => setOpen(false)}>
           {pages.map(([name, url]) => (
             <Link key={url} href={url} aria-current={pathname === url ? "page" : undefined}>
               {name}
             </Link>
           ))}
-        </nav>
-      </div>
+        </div>
+      </nav>
     </header>
   );
 }

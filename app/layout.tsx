@@ -2,38 +2,26 @@ import type { Metadata } from "next"
 import "./globals.css"
 import "./scenes.css"
 import localFont from "next/font/local"
-import { ThemeProvider } from "@/components/ThemeContext"
 import BackgroundScene from "@/components/BackgroundScene"
+import Navbar from "@/components/Navbar"
 
 export const metadata: Metadata = {
-  title: "Alif Sya’bani | Developer & Designer",
-  description: "Explore Alif Sya’bani’s web projects, design work and public speaking achievements.",
+  title: {
+    default: "Alif Sya’bani | Web developer",
+    template: "%s | Alif Sya’bani",
+  },
+  description: "Alif Sya’bani is a web developer and Informatics Engineering student in Indonesia. His work includes a résumé builder, an interactive 3D portfolio and public speaking events.",
   icons: {
-    icon: "/moon.jpg",
-    shortcut: "/moon.jpg",
-    apple: "/moon.jpg",
+    icon: "/models/earth-icon.png",
+    apple: "/models/earth-icon.png",
   },
 }
 
-const cabinet = localFont({
-  src: [
-    {
-      path: "../public/fonts/CabinetGrotesk-Variable.woff2",
-      weight: "100 900",
-      style: "normal",
-    },
-  ],
-  variable: "--font-cabinet",
+const inter = localFont({
+  src: "../public/fonts/Inter-Variable.woff2",
+  weight: "100 900",
+  variable: "--font-inter",
 })
-
-const themeInitScript = `
-(function() {
-  try {
-    var theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', theme);
-  } catch (e) {}
-})();
-`
 
 export default function RootLayout({
   children,
@@ -41,15 +29,11 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" data-theme="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
-      <body className={`${cabinet.variable} font-cabinet antialiased`}>
-        <ThemeProvider>
-          <BackgroundScene />
-          {children}
-        </ThemeProvider>
+    <html lang="en" data-scroll-behavior="smooth">
+      <body className={`${inter.variable} antialiased`}>
+        <BackgroundScene />
+        <Navbar />
+        {children}
       </body>
     </html>
   )

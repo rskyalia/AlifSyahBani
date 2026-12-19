@@ -1,7 +1,9 @@
-import { ArrowUpRight, Download } from "lucide-react";
+import { Download } from "lucide-react";
 import PageFrame from "@/components/PageFrame";
 
 const pdf = "/resume/alif'sresume.pdf";
+
+export const metadata = { title: "Resume" };
 
 export default function ResumePage() {
   return (
@@ -12,7 +14,7 @@ export default function ResumePage() {
           <h1 className="section-title">Resume</h1>
           <div className="resume-actions">
             <a className="btn-3d" href={pdf} target="_blank" rel="noopener noreferrer">
-              Open PDF <ArrowUpRight size={17} />
+              Open PDF
             </a>
             <a className="btn-secondary" href={pdf} download="Alif-Syabani-Resume.pdf">
               <Download size={17} /> Download

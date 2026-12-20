@@ -1,10 +1,10 @@
 export const gallery = [
   {
     title: "Model United Nations",
-    image: "/projects/mun.jpg",
-    alt: "Delegates seated around a conference table with country placards and laptops.",
-    width: 1600,
-    height: 1067,
+    image: "/projects/mun-delegates.jpg",
+    alt: "Model United Nations delegates and chairs pose together holding country and committee placards.",
+    width: 1800,
+    height: 1200,
     description: "I represented Sudan at the 2025 Model United Nations conference at the University of Jember.",
   },
   {

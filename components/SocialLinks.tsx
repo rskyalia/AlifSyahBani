@@ -8,7 +8,7 @@ const socials = [
   { name: "TikTok", url: "https://www.tiktok.com/@syah.baani", Icon: FaTiktok },
 ];
 
-export default function SocialLinks() {
+export default function SocialLinks({ compact = false }: { compact?: boolean } = {}) {
   return (
     <div className="socials">
       {socials.map(({ name, url, Icon }) => (
@@ -16,7 +16,9 @@ export default function SocialLinks() {
           <Icon aria-hidden="true" />
         </a>
       ))}
-      <a href="mailto:muhammad.alif396177@smk.belajar.id"><Mail size={18} />Email</a>
+      <a href="mailto:muhammad.alif396177@smk.belajar.id" aria-label="Email">
+        <Mail size={compact ? 22 : 18} aria-hidden="true" />{!compact && "Email"}
+      </a>
     </div>
   );
 }

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Play, X } from "lucide-react";
+import { FaSpotify } from "react-icons/fa6";
 
 type Track = { id: string; title: string; artist: string };
 
@@ -19,25 +21,27 @@ export default function SpotifyCard({ id, title, artist }: Track) {
 
   useEffect(() => {
     if (state !== "loading") return;
-    const timer = window.setTimeout(() => setState("error"), 12000);
+    const timer = window.setTimeout(() => setState("error"), 45000);
     return () => window.clearTimeout(timer);
   }, [state]);
 
   return (
     <li className="track">
       <div className="track-row">
-        <div className="mr-auto">
-          <p className="text-lg font-bold">{title}</p>
-          <p className="description-muted">{artist}</p>
-        </div>
-        <button type="button" className="text-link" aria-expanded={open}
+        <button type="button" className="track-toggle" aria-expanded={open}
+          title={open ? "Close player" : "Load player"}
           aria-label={`${open ? "Close" : "Load"} player for ${title}`}
           onClick={() => setState(open ? "idle" : "loading")}>
-          {open ? "Close player" : "Load player"}
+          {open ? <X size={18} /> : <Play size={15} fill="currentColor" />}
         </button>
-        <a className="text-link" href={`https://open.spotify.com/track/${id}`}
+        <div>
+          <p className="font-semibold">{title}</p>
+          <p className="description-muted text-sm mt-1">{artist}</p>
+        </div>
+        <a className="track-link" href={`https://open.spotify.com/track/${id}`}
           target="_blank" rel="noopener noreferrer" aria-label={`Open ${title} on Spotify`}>
-          Open on Spotify
+          <FaSpotify size={19} />
+          <span>Spotify <ArrowUpRight size={15} /></span>
         </a>
       </div>
       <p role="status">
@@ -46,6 +50,7 @@ export default function SpotifyCard({ id, title, artist }: Track) {
       </p>
       {open && (
         <iframe
+          hidden={state === "loading"}
           title={`Spotify player for ${title} by ${artist}`}
           src={`https://open.spotify.com/embed/track/${id}`}
           width="100%"

@@ -3,6 +3,7 @@ import AboutPhoto from "@/components/AboutPhoto";
 import SpotifyCard from "@/components/SpotifyCard";
 import PageFrame from "@/components/PageFrame";
 import SectionHeader from "@/components/SectionHeader";
+import { AudioLines } from "lucide-react";
 
 export const metadata = { title: "About" };
 
@@ -18,19 +19,24 @@ const tracks = [
 export default function AboutPage() {
   return (
     <PageFrame scene="galaxy">
-      <main className="shell pb-20">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
-            <AboutBio />
-            <AboutPhoto />
-          </div>
-          <section className="music mt-16 md:mt-28">
-            <SectionHeader title="On repeat" />
-            <ul>
-              {tracks.map(track => <SpotifyCard key={track.id} {...track} />)}
-            </ul>
-          </section>
+      <main className="shell about-page">
+        <div className="about-profile">
+          <header>
+            <p className="section-label">About me</p>
+            <h1 className="section-title">Muhammad <span>Alif Sya’bani</span></h1>
+          </header>
+          <AboutPhoto />
+          <AboutBio />
         </div>
+        <section className="music">
+          <div className="music-heading">
+            <AudioLines size={26} aria-hidden="true" />
+            <SectionHeader title="On repeat" />
+          </div>
+          <ul>
+            {tracks.map(track => <SpotifyCard key={track.id} {...track} />)}
+          </ul>
+        </section>
       </main>
     </PageFrame>
   );

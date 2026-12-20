@@ -5,11 +5,11 @@ export default function AboutPhoto() {
     <Image
       width={900}
       height={1600}
-      sizes="(max-width: 767px) 250px, 380px"
+      sizes="(max-width: 767px) 90vw, (max-width: 1100px) 38vw, 416px"
       src="/about/fotodiri.jpg"
-      alt="Muhammad Alif Sya’bani"
+      alt="Alif speaking into a microphone while moderating a seminar."
       preload
-      className="w-full h-auto max-w-[250px] md:max-w-[380px] mx-auto md:mr-0 rounded-2xl"
+      className="about-photo"
     />
   );
 }

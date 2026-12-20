@@ -33,15 +33,80 @@
   .resume-actions a { padding-inline: 14px; }
 }
 
-.music { display: grid; gap: 32px; grid-template-columns: 1fr 2.5fr; align-items: start; }
+.about-page { max-width: 1040px; padding-bottom: clamp(48px, 7vw, 96px); }
+.about-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40%;
+  gap: 24px clamp(40px, 7vw, 96px);
+  align-items: center;
+}
+.about-profile header { align-self: end; }
+.about-profile .section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: .94rem;
+}
+.about-profile .section-label::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+}
+.about-profile h1 { font-size: clamp(3.1rem, 5.4vw, 4.8rem); line-height: .98; }
+.about-profile h1 span { display: block; color: var(--accent); }
+.about-profile > div { align-self: start; }
+.about-photo {
+  grid-area: 1 / 2 / 3 / 3;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 78%;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 0 80px #75baff14;
+}
+.about-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; font-size: .94rem; }
+.music {
+  display: grid;
+  grid-template-columns: 1fr 2.5fr;
+  gap: 32px;
+  align-items: start;
+  margin-top: clamp(52px, 6vw, 88px);
+  padding-top: clamp(32px, 4vw, 60px);
+  border-top: 1px solid var(--line);
+}
+.music-heading { display: flex; gap: 14px; align-items: center; }
+.music-heading svg { color: var(--accent); }
 .music .section-title { font-size: clamp(2rem, 3vw, 2.8rem); }
-.track { padding: 16px 20px; background: var(--panel); }
+.music ul { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; }
+.track { padding: 14px 20px; }
 .track + .track { border-top: 1px solid var(--line); }
-.track:first-child { border-radius: 16px 16px 0 0; }
-.track:last-child { border-radius: 0 0 16px 16px; }
-.track-row, .project-actions { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; }
-.track-row .text-link { font-size: .95rem; }
-.track-row .text-link:last-child, .project-actions .text-link:last-child { color: var(--muted); }
+.track-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.track-toggle {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--accent);
+  background: #a5dcff0e;
+  border: 1px solid #a5dcff33;
+}
+.track-toggle:hover, .track-toggle[aria-expanded="true"] { background: var(--accent); color: var(--background); }
+.track-link, .track-link span { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.track-link { color: var(--muted); font-size: .88rem; font-weight: 500; }
+.track-link:hover { color: var(--accent); }
+.track [role="status"]:not(:empty) { margin-top: 12px; font-size: .9rem; color: var(--muted); }
+.project-actions { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; }
+.project-actions .text-link:last-child { color: var(--muted); }
 .project-list, .gallery {
   display: grid;
   margin-top: clamp(32px, 5vw, 60px);
@@ -65,7 +130,14 @@
   .project-list, .gallery, .project.featured, .music { grid-template-columns: minmax(0, 1fr); }
   .featured img { padding: 0; border-radius: 17px 17px 0 0; }
   .gallery figure:nth-child(even) { margin-top: 0; }
-  .track { padding: 14px; }
-  .track-row > div { width: 100%; }
-  .track-row { column-gap: 14px; }
+  .about-page { max-width: 540px; }
+  .about-profile { grid-template-columns: minmax(0, 1fr); }
+  .about-profile h1 { font-size: clamp(2.8rem, 13vw, 4rem); }
+  .about-photo { grid-area: auto; aspect-ratio: 5 / 4; object-position: center 36%; border-radius: 18px; }
+  .about-actions { margin-top: 22px; gap: 10px; font-size: .88rem; }
+  .about-actions a { padding-inline: 14px; gap: 6px; }
+  .music { gap: 22px; }
+  .track { padding: 14px 10px 14px 14px; }
+  .track-row { gap: 12px; font-size: .95rem; }
+  .track-link span { display: none; }
 }

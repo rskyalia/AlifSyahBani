@@ -1,5 +1,5 @@
 import AboutBio from "@/components/AboutBio";
-import AboutPhoto from "@/components/AboutPhoto";
+import "./about.css";
 import SpotifyCard from "@/components/SpotifyCard";
 import PageFrame from "@/components/PageFrame";
 import SectionHeader from "@/components/SectionHeader";
@@ -18,19 +18,14 @@ const tracks = [
 export default function AboutPage() {
   return (
     <PageFrame scene="galaxy">
-      <main className="shell pb-20">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
-            <AboutBio />
-            <AboutPhoto />
-          </div>
-          <section className="music mt-16 md:mt-28">
-            <SectionHeader title="On repeat" />
-            <ul>
-              {tracks.map(track => <SpotifyCard key={track.id} {...track} />)}
-            </ul>
-          </section>
-        </div>
+      <main className="about-page pb-20">
+        <AboutBio />
+        <section className="music shell mt-16 md:mt-28">
+          <SectionHeader title="On repeat" />
+          <ul>
+            {tracks.map(track => <SpotifyCard key={track.id} {...track} />)}
+          </ul>
+        </section>
       </main>
     </PageFrame>
   );

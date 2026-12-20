@@ -1,0 +1,196 @@
+/* Only the About route uses the split masthead. */
+.site-header[data-about] {
+  width: min(90%, 1440px);
+  --nav-height: 54px;
+}
+[data-about] .navbar { padding: 0; grid-template-columns: 1fr auto 1fr; }
+[data-about] .navbar::before { display: none; }
+[data-about] .nav-home { justify-self: start; }
+.about-monogram {
+  font: italic 2.9rem/1 var(--display);
+  letter-spacing: -.14em;
+  padding-right: .18em;
+  text-shadow: 0 2px 8px #000;
+}
+[data-about] .talk { background: #fffaf3; color: #090b10; }
+[data-about] .talk:hover { background: var(--accent); }
+@media (min-width: 881px) {
+  [data-about] .site-links {
+    padding: 4px;
+    background: linear-gradient(120deg, #ffffff09, #9fcfff0d), #0b0e13cc;
+    border: 1px solid #ffffff38;
+    border-radius: 40px;
+    backdrop-filter: blur(22px);
+  }
+  [data-about] .site-links a[aria-current] { background: #bbdcff48; }
+}
+@media (max-width: 880px) {
+  [data-about] .menu-toggle { background: #090b10b3; border: none; }
+}
+
+.page-frame[data-scene="galaxy"] { animation: none; }
+.page-frame[data-scene="galaxy"] > .about-page {
+  padding-top: calc(84px + env(safe-area-inset-top));
+  overflow: clip;
+  background: radial-gradient(ellipse 52% 88vh at 75% 40vh, #17395a91, transparent),
+              linear-gradient(#010308b0, #0006 85vh, transparent 120vh);
+}
+.about-hero {
+  width: min(90%, 1440px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 43% 57%;
+  grid-template-rows: 1fr 1fr;
+  min-height: min(calc(100svh - 84px), 80vw);
+  align-content: center;
+  position: relative;
+  isolation: isolate;
+}
+.about-title { align-self: end; }
+.about-title p {
+  display: flex;
+  align-items: center;
+  gap: .94em;
+  margin-bottom: 1.4em;
+  text-transform: uppercase;
+  letter-spacing: .37em;
+  font-size: clamp(.68rem, 1vw, 1rem);
+}
+.about-title p::before, .orbit-star {
+  content: "";
+  width: 1.4em;
+  aspect-ratio: 1;
+  background: #b9deff;
+  clip-path: polygon(50% 0, 59% 40%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
+}
+.about-title h1 {
+  font: 400 min(7.83vw, 125px)/.93 var(--display);
+  letter-spacing: -.052em;
+}
+.about-title h1 > * { display: block; }
+.about-title em { letter-spacing: -.056em; }
+.about-copy {
+  max-width: 40ch;
+  align-self: start;
+  padding-top: clamp(24px, 3vw, 46px);
+  color: #e1e5ed;
+  font-size: clamp(1rem, 1.4vw, 1.36rem);
+  line-height: 1.48;
+  letter-spacing: -.018em;
+}
+.about-copy p + p { margin-top: 1em; }
+.about-copy .inline-link { color: inherit; text-decoration-color: #95cfff88; }
+.about-copy .inline-link:hover { color: var(--accent); }
+.about-copy .socials { margin: 1.25em 0 0 -10px; color: white; }
+.about-copy .socials a { font-size: 1.4rem; }
+.about-copy .socials a:last-child::before { display: none; }
+
+.about-stage {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: center;
+  position: relative;
+  aspect-ratio: 800 / 820;
+  width: 100%;
+  max-width: max(610px, 92svh);
+  justify-self: center;
+  isolation: isolate;
+  container-type: inline-size;
+  user-select: none;
+}
+.about-stage::before {
+  content: "";
+  position: absolute;
+  inset: -18%;
+  background: radial-gradient(ellipse closest-side, #3273a756, #122e4f54 60%, transparent);
+}
+.orbit-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  fill: none;
+  stroke: #d1eaffaa;
+  stroke-width: 1;
+}
+.about-portrait {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(black 79%, transparent 100%);
+  filter: drop-shadow(2px -1px 2px #8dc7ff70) drop-shadow(6px 0 24px #578fce33);
+}
+/* Frame the unmodified 1365 × 2048 photo at (380, 465) in 800 × 820 units. */
+.about-portrait img {
+  position: absolute;
+  width: 170.625%;
+  max-width: none;
+  height: auto;
+  left: -47.5%;
+  top: -56.7073%;
+  mask: url('/about/silhouette.svg') center / 100% 100% no-repeat;
+  filter: saturate(.78) contrast(1.06);
+}
+.about-orbit {
+  position: absolute;
+  inset: 0;
+  perspective: 150cqw;
+  pointer-events: none;
+}
+.about-orbit > span { position: absolute; translate: -50% -50%; }
+.orbit-moon {
+  width: 4.8%;
+  position: absolute;
+  translate: -50% -50%;
+  left: 83.5%;
+  top: 17%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url('/moon.jpg') 50% 47% / 148%;
+  box-shadow: inset .4cqw 0 .65cqw #fff9, inset -1.2cqw -.7cqw 1.6cqw #03101df0, 0 0 2cqw #91cdf951;
+}
+.orbit-star { width: 2.6%; left: 12%; top: 49%; background: white; }
+.orbit-star:last-child { left: 87%; top: 75%; width: 1.7%; }
+.orbit-card {
+  width: 24%;
+  aspect-ratio: 1.6;
+  display: grid;
+  place-items: center;
+  border-radius: 32% 5% 28% 5% / 13% 7% 13% 7%;
+  border: 1px solid #dfedffad;
+  box-shadow: inset 0 1px 1cqw #fff3, inset .35cqw .15cqw .6cqw #eaf8ff70,
+              inset -1cqw -1cqw 2cqw #82b2df2b, 0 1.5cqw 4cqw #02071577;
+  background: linear-gradient(132deg, #e4eeff70, #c4d2e218 32%, #81b7f52e 75%, #e0ecff70), #122338c9;
+  color: #d9ecff;
+  overflow: hidden;
+}
+.orbit-card svg { width: 93%; filter: drop-shadow(0 0 .55cqw #b2d8ffab); }
+.orbit-earth, .orbit-bromo {
+  background-image: linear-gradient(120deg, #cde9ff30, transparent 50%), url('/about/landscapes.webp');
+  background-size: cover, auto 202%;
+  background-position: center top;
+}
+.orbit-earth { left: 20%; top: 28%; rotate: -17deg; }
+.orbit-code { left: 86%; top: 34%; width: 19%; rotate: -15deg; aspect-ratio: 1.35; }
+.orbit-wave { left: 21%; top: 69%; rotate: 13deg; border-radius: 5% 32% 5% 28% / 7% 13% 7% 13%; }
+.orbit-bromo { left: 82%; top: 60%; width: 29%; rotate: -14deg; background-position: center bottom; }
+
+@media (max-width: 880px), (max-width: 1100px) and (orientation: portrait) {
+  .page-frame[data-scene="galaxy"] > .about-page {
+    background: radial-gradient(ellipse 72% 66vw at 50% min(102vw, 528px), #163b60a8, transparent),
+                linear-gradient(#000b, #0007 90vh, transparent);
+  }
+  .about-hero {
+    display: flex;
+    flex-direction: column;
+    width: min(87%, 560px);
+    padding-top: 12px;
+    min-height: auto;
+  }
+  [data-about] .talk { padding-inline: 14px; }
+  [data-about] .talk svg { display: block; }
+  .about-title { text-align: center; align-self: center; }
+  .about-title p { justify-content: center; margin-bottom: .94em; }
+  .about-title h1 { font-size: min(14.6vw, 82px); }
+  .about-stage { margin-top: 12px; width: 112%; }
+  .about-copy { padding-top: 12px; max-width: none; }
+  .about-copy .socials { margin-top: .8em; }
+}

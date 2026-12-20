@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { ChevronLeft, ChevronRight, Eye, EyeOff, Orbit, Pause, Play, Rotate3D } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { createEarth } from "./earthScene";
@@ -32,10 +31,7 @@ export default function EarthViewer() {
         setPaused(motion.matches);
         setViewer(scene);
       })
-      .catch(() => {
-        // The static render stays visible if WebGL or the network fails.
-        controller.abort();
-      });
+      .catch(() => controller.abort());
     return () => controller.abort();
   }, []);
 
@@ -49,11 +45,6 @@ export default function EarthViewer() {
   return (
     <div className="earth-viewer" data-hidden={hidden && !!viewer} data-wide={wide && !!viewer}>
       <div className="earth" data-ready={!!viewer} aria-hidden="true">
-        <picture>
-          <source media="(max-aspect-ratio: 3/5)" srcSet="/models/earth-mobile.webp" />
-          <source media="(max-aspect-ratio: 6/5)" srcSet="/models/earth-tablet.webp" />
-          <Image className="earth-poster" src="/models/earth.webp" alt="" fill unoptimized fetchPriority="high" loading="eager" />
-        </picture>
         <canvas ref={canvas} />
       </div>
       <div className="shell scene-toolbar">

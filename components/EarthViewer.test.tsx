@@ -42,12 +42,13 @@ describe("Earth viewer", () => {
     expect(vi.mocked(createEarth).mock.calls[0][1].aborted).toBe(true);
   });
 
-  it("keeps the static earth and hides controls when loading fails", async () => {
+  it("hides the controls and leaves out the static image when loading fails", async () => {
     mockBrowser(false);
     vi.mocked(createEarth).mockRejectedValue(new Error("Unavailable model"));
     const { container } = render(<EarthViewer />);
     await waitFor(() => expect(vi.mocked(createEarth).mock.calls[0]?.[1].aborted).toBe(true));
     expect(container.querySelector(".earth")).toHaveAttribute("data-ready", "false");
+    expect(container.querySelector(".earth img")).toBeNull();
     expect(screen.queryByRole("button")).toBeNull();
   });
 });

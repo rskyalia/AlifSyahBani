@@ -294,7 +294,7 @@ button, a { transition: color .2s, background-color .2s, border-color .2s, trans
 .btn-3d:hover { background: var(--foreground); }
 .btn-3d:active { background: var(--foreground); color: var(--background); }
 
-.earth-viewer, .earth, .earth picture, .earth canvas {
+.earth-viewer, .earth, .earth canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -302,7 +302,6 @@ button, a { transition: color .2s, background-color .2s, border-color .2s, trans
 }
 .earth {
   mask-image: linear-gradient(black 74%, transparent 98%);
-  animation: earth-rise 1.55s cubic-bezier(.18,.75,.24,1) backwards;
 }
 .earth::after {
   content: "";
@@ -313,10 +312,14 @@ button, a { transition: color .2s, background-color .2s, border-color .2s, trans
   transition: opacity .6s;
 }
 .earth-viewer:is([data-hidden="true"], [data-wide="true"]) .earth::after { opacity: 0; }
-.earth-poster { object-fit: cover; object-position: center 20%; transition: opacity .45s; }
-.earth[data-ready="true"] .earth-poster { opacity: 0; }
-.earth canvas { opacity: 0; pointer-events: none; transition: opacity .45s; }
-.earth[data-ready="true"] canvas { opacity: 1; cursor: grab; touch-action: pan-y pinch-zoom; pointer-events: auto; }
+.earth canvas { opacity: 0; pointer-events: none; }
+.earth[data-ready="true"] canvas {
+  opacity: 1;
+  animation: earth-rise 1.55s cubic-bezier(.18,.75,.24,1) backwards;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  pointer-events: auto;
+}
 .earth[data-ready="true"] canvas:active { cursor: grabbing; }
 .scene-toolbar {
   position: absolute;
@@ -392,7 +395,7 @@ button, a { transition: color .2s, background-color .2s, border-color .2s, trans
   86% { transform: translateY(0); opacity: 0; }
 }
 @keyframes earth-rise {
-  from { opacity: .1; transform: translateY(10%) scale(1.09); }
+  from { opacity: 0; transform: translateY(10%) scale(1.09); }
 }
 @keyframes landing-rise {
   from { opacity: 0; translate: 0 22px; }
